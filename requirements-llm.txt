@@ -1,0 +1,6 @@
+# Add these to the backend's main requirements (pyproject.toml / requirements.txt)
+openai>=1.40,<2
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+tenacity>=8.3,<9
+python-dotenv>=1.0,<2
