@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum # // built in tool in python for defining a fixed, names set of choices
 
 from pydantic import BaseModel
 
 
-class DocumentStatus(str, Enum):
+class DocumentStatus(str, Enum): #1.  // inheriting from both `str` and `Enum` is a specific, deliberate 
+# // pattern: it means `DocumentStatus.READY` behaves like an enum and string at the same time.
     """Matches the status field the guide describes: processing -> ready/failed."""
 
     PROCESSING = "processing"

@@ -25,12 +25,13 @@ from app.ai.ingestion.parsing import parse_document
 from app.ai.llm.config import settings
 
 
-async def main(file_path: str) -> None:
+async def main(file_path: str) -> None: # 2. // here file_path is the name of the document which is passed through
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
+    # 3. // For logging on the terminal
 
-    document_id = "doc-smoke-test-1"
-    doc_repo = FakeDocumentRepository()
-    doc_repo.add(
+    document_id = "doc-smoke-test-1" # 4. // the document_id because we're not connected to a db rn.
+    doc_repo = FakeDocumentRepository() # 5. // Let's go to repository.py, and check out this class
+    doc_repo.add( #6 we add it, now let's go to repository.py #8.
         DocumentForIngestion(
             document_id=document_id,
             org_id="org-smoke-test",
@@ -38,7 +39,8 @@ async def main(file_path: str) -> None:
             file_path=file_path,
         )
     )
-    chunk_repo = FakeChunkRepository()
+    chunk_repo = FakeChunkRepository() #7// let's look into this class in repository.py, go to #11 in 
+    #// repository.py
 
     print(f"Provider:        {settings.llm_provider}")
     print(f"Embedding model: {settings.embedding_model}")
@@ -90,4 +92,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         print("Usage: python -m scripts.smoke_test_ingestion <file_path>")
         sys.exit(1)
-    asyncio.run(main(sys.argv[1]))
+    asyncio.run(main(sys.argv[1])) # 1. // the argv[1] is the name of the document which is passed through
