@@ -42,22 +42,23 @@ async def main(file_path: str) -> None: # 2. // here file_path is the name of th
     chunk_repo = FakeChunkRepository() #7// let's look into this class in repository.py, go to #11 in 
     #// repository.py
 
-    print(f"Provider:        {settings.llm_provider}")
-    print(f"Embedding model: {settings.embedding_model}")
-    print(f"File:            {file_path}")
+    print(f"Provider:        {settings.llm_provider}") #8 // goes to ai/llm/config.py, and fetches the llm_provider from the .env
+    print(f"Embedding model: {settings.embedding_model}")# // same as above
+    print(f"File:            {file_path}") # // The file path which was given
     print("-" * 50)
 
     # Show the cleaning step's effect directly, since "did PII get masked /
     # did the repeated header get stripped" isn't visible from the final
     # chunk count alone.
-    raw_pages = parse_document(file_path)
-    cleaned_pages = clean_pages(raw_pages)
-    print(f"Parsed {len(raw_pages)} page(s).")
+    raw_pages = parse_document(file_path) #9 // Let's see how this function works: goto #1 in parsing.py, basically, after this function, raw_pages holds the raw pages, and
+    # their page numbers
+    cleaned_pages = clean_pages(raw_pages) #10 //We pass in the raw pages and their numbers to clean_pages,  Let's go to cleaning.py, comment #1
+    print(f"Parsed {len(raw_pages)} page(s).")#11 // Here, after cleaning the input, we print out how just how many we cleaned
     print("First cleaned page preview:")
     print("  " + cleaned_pages[0].text[:300].replace("\n", "\n  "))
-    print("-" * 50)
+    print("-" * 50)#12// We give the preview of the first page above
 
-    result = await ingest_document(
+    result = await ingest_document( #13// let's go to pipeline.py and go to #1
         document_id,
         doc_repo=doc_repo,
         chunk_repo=chunk_repo,

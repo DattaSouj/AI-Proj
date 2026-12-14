@@ -22,7 +22,7 @@ class _Sentence:
         self.tokens = count_tokens(text)
 
 
-def chunk_pages(
+def chunk_pages( #1 // here we chunk the cleaned pages
     document_id: str,
     pages: list[RawPage],
     *,

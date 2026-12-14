@@ -11,7 +11,8 @@ _PHONE_RE = re.compile(
 )
 
 
-def clean_pages(pages: list[RawPage]) -> list[RawPage]:
+def clean_pages(pages: list[RawPage]) -> list[RawPage]: #1// takes in the raw pages, and their numbers, and gives the cleaned version, just go through each function
+# This is the function which can be improved the most., now let's go back to smoke_test_ingestion.py #11
     """
     Clean each page's text. Repeated-header/footer detection looks across
     ALL pages of the document first (a header only reveals itself as a
@@ -37,7 +38,7 @@ def _find_repeated_lines(pages: list[RawPage]) -> set[str]:
     rather than real content, which wouldn't repeat verbatim page to page.
     """
     if len(pages) < 3:
-        # Too few pages for "repeats across most pages" to mean anything.
+        #2// Too few pages for "repeats across most pages" to mean anything.
         return set()
 
     counts: Counter[str] = Counter()

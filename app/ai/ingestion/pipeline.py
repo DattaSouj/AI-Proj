@@ -11,7 +11,7 @@ from .types import DocumentStatus, EmbeddedChunk, IngestResult
 _EMBED_BATCH_SIZE = 64
 
 
-async def ingest_document(
+async def ingest_document( #1 // this is the ingest_document function
     document_id: str,
     *,
     doc_repo: DocumentRepository,
@@ -20,22 +20,22 @@ async def ingest_document(
     chunk_overlap: int,
 ) -> IngestResult:
     """
-    The entry point the Worker calls for an ingest job (matches the guide's
-    interface table: Ingest(document_id) -> chunk_count | error).
+    #2//   The entry point the Worker calls for an ingest job (matches the guide's
+    interface table: Ingest(document_id) -> chunk_count | error). // page 10 of the 10 page pdf
 
     chunk_tokens / chunk_overlap are passed in explicitly (from
     app.ai.llm.config.settings, normally) rather than imported directly
     here, so this function stays easy to unit-test with different values
     without touching global settings.
     """
-    await doc_repo.set_document_status(document_id, DocumentStatus.PROCESSING)
+    await doc_repo.set_document_status(document_id, DocumentStatus.PROCESSING) #3// we change the this document's status to processing
 
     try:
-        document = await doc_repo.get_document_for_ingestion(document_id)
+        document = await doc_repo.get_document_for_ingestion(document_id) #4// we try to get the document for ingestion from doc_repo object passed in, see #15 in repository.py
 
-        pages = parse_document(document.file_path)
-        cleaned = clean_pages(pages)
-        chunks = chunk_pages(
+        pages = parse_document(document.file_path) #5// like we did in the smoke test, we parse the document
+        cleaned = clean_pages(pages)#6// likewise we clean the document
+        chunks = chunk_pages( #7// Now we chunk the pages, goto #1 in chuncking.py
             document_id,
             cleaned,
             chunk_tokens=chunk_tokens,

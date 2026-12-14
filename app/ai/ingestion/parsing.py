@@ -12,12 +12,12 @@ class ParsingError(Exception):
     second attempt."""
 
 
-def parse_document(file_path: str) -> list[RawPage]:
+def parse_document(file_path: str) -> list[RawPage]: #1 // parses documents, read it out, very basic function, also go thorugh RawPage on type.py, #2
     """
     Dispatch by file extension and return one RawPage per page.
     TXT/MD have no real notion of pages, so the whole file is page 1.
     """
-    path = Path(file_path)
+    path = Path(file_path) # from pathlib imported above
     suffix = path.suffix.lower()
 
     if suffix == ".pdf":

@@ -29,7 +29,7 @@ class DocumentForIngestion:
     file_path: str
 
 
-class DocumentRepository(Protocol): # // Protocol is just like abc, but, we don't need to inherit any
+class DocumentRepository(Protocol): #14 // Protocol is just like abc, but, we don't need to inherit any
 # // thing, all we need that the functions below are defined
     """
     The contract we need from the backend for documents. AI1 never writes
@@ -37,7 +37,7 @@ class DocumentRepository(Protocol): # // Protocol is just like abc, but, we don'
     actual database access; we only call these two methods.
     """
 
-    async def get_document_for_ingestion(self, document_id: str) -> DocumentForIngestion:
+    async def get_document_for_ingestion(self, document_id: str) -> DocumentForIngestion: #15// this gives us the document if we pass in its id
         ...
 
     async def set_document_status(
@@ -113,14 +113,17 @@ class FakeDocumentRepository: #1. // coming from smoke_test_ingestion.py
 
 
 @dataclass
-class FakeChunkRepository: #// 11. 
+class FakeChunkRepository: #// 11. Okay, again we do the same thing here, this time chunks by document is a map from string to a list of embedded chunks of text
+#// whose default value is {}, an empty dictionary.
+#// This is also a duck typed class -> read up on what is duck typing for the backend person.
+#// We can read up on this or go directly to smoke_test_ingestion #8
     chunks_by_document: dict[str, list[EmbeddedChunk]] = field(default_factory=dict)
 
-    async def delete_chunks_for_document(self, document_id: str) -> None:
-        self.chunks_by_document.pop(document_id, None)
+    async def delete_chunks_for_document(self, document_id: str) -> None: #// 12. an async function for deleting chunks related to the given document id
+        self.chunks_by_document.pop(document_id, None) #// we pop the chunk mapped to the particular document id
 
-    async def insert_chunks(self, chunks: list[EmbeddedChunk]) -> None:
-        for chunk in chunks:
+    async def insert_chunks(self, chunks: list[EmbeddedChunk]) -> None: #13// we insert the chunks by calling it on the object, and giving it a list for that object.
+        for chunk in chunks: #// each chunk in chunks are appended in the dictionary above, through its mapped id, to the chunk where it is mapped to.
             self.chunks_by_document.setdefault(chunk.document_id, []).append(chunk)
 
 

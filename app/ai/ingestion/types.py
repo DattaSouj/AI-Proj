@@ -14,7 +14,7 @@ class DocumentStatus(str, Enum): #1.  // inheriting from both `str` and `Enum` i
     FAILED = "failed"
 
 
-class RawPage(BaseModel):
+class RawPage(BaseModel): #2 // Holds the page number and the text, straight out of the file
     """One page of extracted text, straight out of the parser — not cleaned yet."""
 
     page_number: int
