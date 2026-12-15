@@ -35,22 +35,26 @@ async def ingest_document( #1 // this is the ingest_document function
 
         pages = parse_document(document.file_path) #5// like we did in the smoke test, we parse the document
         cleaned = clean_pages(pages)#6// likewise we clean the document
-        chunks = chunk_pages( #7// Now we chunk the pages, goto #1 in chuncking.py
+        chunks = chunk_pages( #7// Now we chunk the pages, goto #1 in chuncking.py, after this, we have Chunks ready to be embedded
             document_id,
             cleaned,
             chunk_tokens=chunk_tokens,
             chunk_overlap=chunk_overlap,
         )
 
-        if not chunks:
+        if not chunks: #8 // If chunking failed, raise error
             raise ParsingError("Parsing succeeded but produced no chunks (empty document).")
 
-        embedded = await _embed_chunks(chunks, caller="ingestion", org_id=document.org_id)
+        embedded = await _embed_chunks(chunks, caller="ingestion", org_id=document.org_id) #9 // now we embed the chunks, using the function defined below, we 
+        """
+        #11. we have named the caller ingestion as is outlined in the ai pdf.
+        """
 
-        await chunk_repo.delete_chunks_for_document(document_id)
-        await chunk_repo.insert_chunks(embedded)
+        await chunk_repo.delete_chunks_for_document(document_id) #12// We delete the chunks before inserting it, because we don't want duplicates, tell 
+        # whoever is implementing this function to take care of this case
+        await chunk_repo.insert_chunks(embedded) #13 we then  insert the chunks, also tell whoever is doing this
 
-        await doc_repo.set_document_status(document_id, DocumentStatus.READY)
+        await doc_repo.set_document_status(document_id, DocumentStatus.READY) #14 // Now we set the document status to READY
         return IngestResult(
             document_id=document_id,
             status=DocumentStatus.READY,
@@ -76,11 +80,11 @@ async def ingest_document( #1 // this is the ingest_document function
         return IngestResult(document_id=document_id, status=DocumentStatus.FAILED, error_message=message)
 
 
-async def _embed_chunks(chunks, *, caller: str, org_id: str) -> list[EmbeddedChunk]:
-    embedded: list[EmbeddedChunk] = []
-    for batch_start in range(0, len(chunks), _EMBED_BATCH_SIZE):
+async def _embed_chunks(chunks, *, caller: str, org_id: str) -> list[EmbeddedChunk]: #10// we pass in the chunks, along with the caller, and the org_id
+    embedded: list[EmbeddedChunk] = []                                                # // We have an empty list to start with
+    for batch_start in range(0, len(chunks), _EMBED_BATCH_SIZE):                      # // Then we start to embed
         batch = chunks[batch_start : batch_start + _EMBED_BATCH_SIZE]
-        result = await embed([c.text for c in batch], caller=caller, org_id=org_id)
+        result = await embed([c.text for c in batch], caller=caller, org_id=org_id)   # we call the embed function in the llm_adapter
         for chunk, vector in zip(batch, result.vectors):
-            embedded.append(EmbeddedChunk(**chunk.model_dump(), embedding=vector))
-    return embedded
+            embedded.append(EmbeddedChunk(**chunk.model_dump(), embedding=vector))    # We then append the EmbeddedChunk(see from types, it is just a list of floats) to embedded
+    return embedded                                                                   # we then return the list of floats, let's go back to #11

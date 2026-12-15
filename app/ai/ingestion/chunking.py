@@ -22,13 +22,14 @@ class _Sentence:
         self.tokens = count_tokens(text)
 
 
-def chunk_pages( #1 // here we chunk the cleaned pages
+def chunk_pages( #1 // here we chunk the cleaned pages, this is also where we calculate the token usage, see the last function, and the __init__ are defined with
+# the help of tokenzier.py, please check out tokenizer.py
     document_id: str,
     pages: list[RawPage],
     *,
     chunk_tokens: int,
     chunk_overlap: int,
-) -> list[Chunk]:
+) -> list[Chunk]: # // See types.py
     """
     Turn cleaned pages into chunks of ~chunk_tokens, with chunk_overlap
     tokens of sentence-level overlap between consecutive chunks. A chunk
