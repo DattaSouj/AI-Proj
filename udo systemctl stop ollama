@@ -1,0 +1,23 @@
+[0;1;32m●[0m ollama.service - Ollama Service
+     Loaded: loaded (]8;;file://fedora/etc/systemd/system/ollama.service\/etc/systemd/system/ollama.service]8;;\; [0;1;32menabled[0m; preset: [0;1;38:5:185mdisabled[0m)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─]8;;file://fedora/usr/lib/systemd/system/service.d/10-timeout-abort.conf\10-timeout-abort.conf]8;;\
+     Active: [0;1;32mactive (running)[0m since Wed 2026-12-16 02:46:28 IST; 1min 43s ago
+ Invocation: 050a6478b7b146a786ff0cc65cc96217
+   Main PID: 17568 (ollama)
+      Tasks: 13[0;38:5:245m (limit: 18552)[0m
+     Memory: 12.6M (peak: 29.9M)
+        CPU: 765ms
+     CGroup: /system.slice/ollama.service
+             └─[0;38:5:245m17568 /usr/local/bin/ollama serve[0m
+
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.354+05:30 level=INFO source=routes.go:2519 msg="Ollama cloud disabled: false"
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.354+05:30 level=INFO source=images.go:1033 msg="total blobs: 0"
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.354+05:30 level=INFO source=images.go:1042 msg="total unused blobs removed: 0"
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.354+05:30 level=INFO source=routes.go:2577 msg="Listening on 127.0.0.1:11434 (version 0.40.22)"
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.357+05:30 level=INFO source=runner.go:60 msg="discovering available GPUs..."
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.918+05:30 level=INFO source=runner.go:405 msg="dropping integrated GPU; to enable, set OLLAMA_IGPU_ENABLE=1" id=0 library=Vulkan compute=0.0 name=Vulkan0 description="Intel(R) Iris(R) Xe Graphics (TGL GT2)" pci_id=0000:00:02.0
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.918+05:30 level=INFO source=types.go:50 msg="inference compute" id=cpu library=cpu compute="" name=cpu description=cpu libdirs=ollama driver="" pci_id="" type="" total="15.2 GiB" available="8.8 GiB"
+Dec 16 02:46:28 fedora ollama[17568]: time=2026-12-16T02:46:28.918+05:30 level=INFO source=routes.go:2633 msg="vram-based default context" total_vram="0 B" default_num_ctx=4096
+Dec 16 02:46:29 fedora ollama[17568]: time=2026-12-16T02:46:29.028+05:30 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h42m56.125395454s consecutive_failures=0
+Dec 16 02:46:33 fedora ollama[17568]: [GIN] 2026/12/16 - 02:46:33 | 200 | 155.519µs |       127.0.0.1 | GET      "/api/version"
